@@ -14,7 +14,7 @@ for (const [file, text] of texts) {
     ? [...text.matchAll(/(?:src|href)="([^"#]+)"/g)].map(match => match[1])
     : [...text.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)].map(match => match[1]);
   for (const reference of references) {
-    if (/^(https?:|data:)/.test(reference)) continue;
+    if (reference.startsWith('https://') && file.endsWith('.html')) continue;
     assert(!reference.startsWith('/'), `${file}: use relative asset paths for GitHub Pages`);
     const resolved = new URL(reference, new URL(file, root));
     assert(resolved.href.startsWith(root.href), `${file}: asset escapes project`);
@@ -39,14 +39,18 @@ for (const [file, text] of texts) {
   for (const match of text.matchAll(/aria-labelledby="([^"]+)"/g)) {
     for (const id of match[1].split(/\s+/)) assert(ids.has(id), `${file}: missing label ${id}`);
   }
-  assert(text.includes('aria-hidden="true"'), `${file}: background must be decorative`);
+  assert(text.includes("connect-src 'none'"), file + ': missing connection policy');
   assert(!/<script\b|<iframe\b|\son\w+=/i.test(text), `${file}: unexpected script or player`);
 }
 const home = texts.get('index.html');
 assert.equal([...home.matchAll(/class="link-card(?: featured)?"/g)].length, 13, 'Expected 13 channel/project links');
-assert.equal([...home.matchAll(/class="code-line"/g)].length, 40, 'Expected 40 background blocks');
+
 const css = texts.get('styles.css');
 assert.equal((css.match(/{/g) ?? []).length, (css.match(/}/g) ?? []).length, 'Unbalanced CSS');
 assert(css.includes('prefers-reduced-motion'), 'Reduced-motion support is required');
 assert(css.includes('pointer-events:none') || css.includes('pointer-events: none'), 'Background must not intercept clicks');
+const circuit = await readFile(new URL('assets/white-circuit.svg', root), 'utf8');
+assert(css.includes('white-circuit.svg') && circuit.includes('prefers-reduced-motion: no-preference'));
+assert(circuit.includes('prefers-color-scheme: dark'));
+assert(!/<script\b|<foreignObject\b|\son\w+=|href="(?!#)/i.test(circuit));
 console.log('Passed: HTML structure, links, local assets, build manifest and accessibility checks.');

@@ -11,7 +11,7 @@ test('preview serves site files and protects local source and metadata', async (
   const base = `http://127.0.0.1:${server.address().port}`;
   for (const [path, type] of [
     ['/', 'text/html'], ['/affiliate.html', 'text/html'],
-    ['/styles.css', 'text/css'], ['/assets/white-circuit.svg', 'image/svg+xml'],
+    ['/assets/favicon.svg', 'image/svg+xml'], ['/styles.css', 'text/css'], ['/assets/white-circuit.svg', 'image/svg+xml'],
     ['/assets/fonts/Silkscreen-Regular.ttf', 'font/ttf'],
   ]) {
     const response = await fetch(base + path);
@@ -19,7 +19,7 @@ test('preview serves site files and protects local source and metadata', async (
     assert(response.headers.get('content-type').startsWith(type), path);
     await response.arrayBuffer();
   }
-  for (const path of ['/.openai/hosting.json', '/package.json', '/.sites-checkout/index.html', '/%2e%2e%2fREADME.md']) {
+  for (const path of ['/.env', '/.git/config', '/scripts/build.mjs', '/.openai/hosting.json', '/package.json', '/.sites-checkout/index.html', '/%2e%2e%2fREADME.md']) {
     const response = await fetch(base + path);
     assert.equal(response.status, 404, path);
     await response.text();

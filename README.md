@@ -1,6 +1,6 @@
 # Amdon.live
 
-Persönlicher Linkhub mit hellem Pixelstil, klaren Linkflächen und einem animierten Codehintergrund. Oben steht das vorhandene Amdon-Logo. Alle Kanäle und Projekte sind direkt verlinkt.
+Persönlicher Linkhub mit adaptivem Pixelstil, klaren Linkflächen und einem dezenten Leiterbahnen im Hintergrund. Oben steht das vorhandene Amdon-Logo. Alle Kanäle und Projekte sind direkt verlinkt.
 
 Die Website besteht aus statischem HTML und CSS. Sie benötigt kein Framework, keine Datenbank, keine API-Schlüssel und keine externen JavaScript-Bibliotheken. Schrift und Grafiken liegen lokal bei.
 
@@ -18,16 +18,16 @@ Vorschau: http://127.0.0.1:4173. Mit Strg+C beenden. Der Server ist ausschließl
 
 ## Dateien bearbeiten
 
-- `index.html`: Startseite, Kanal- und Projektlinks, dekorative Codezeilen.
+- `index.html`: Startseite, Kanal- und Projektlinks.
 - `affiliate.html`: Partnerseite und Affiliate-Hinweis.
-- `styles.css`: Layout, mobile Ansicht, Hover- und Codeanimationen.
+- `styles.css`: Layout, mobile Ansicht, Hover- und Leiterbahnen.
 - `assets/amdon-logo.png`: vorhandenes Logo.
 - `assets/white-circuit.svg`: dezenter Leiterbahn-Hintergrund.
 - `assets/fonts/`: Silkscreen samt zugehöriger OFL-Lizenz.
 - `scripts/`: Prüfung, statischer Build und lokaler Vorschau-Server.
 - `tests/`: HTTP-Tests für den Vorschau-Server.
 
-Die Hintergrundtexte sind rein dekorative Codebeispiele; sie führen keine Aktionen aus. Bei reduzierter Bewegung in den Systemeinstellungen bleiben sie statisch und zeigen keine Glitches.
+Die Leiterbahnen sind rein dekorativ. Bei reduzierter Bewegung bleiben sie statisch.
 
 ## Prüfen und bauen
 

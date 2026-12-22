@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480"><g fill="none" stroke="#9aa5b5" stroke-opacity=".17" stroke-width="1"><path d="M0 80h64l32 32v112l32 32h64M480 344h-80l-40-40v-96l-32-32h-72M176 0v48l32 32h80l32 32v48M0 400h112l32-32v-48M480 48h-48l-32 32v48"/><path d="M0 88h60l28 28v112l36 36h68M480 352h-84l-44-44V212l-28-28h-68" stroke-opacity=".1"/></g><g fill="#f9fafc" stroke="#9aa5b5" stroke-opacity=".3"><rect x="189" y="253" width="6" height="6"/><rect x="253" y="173" width="6" height="6"/><rect x="317" y="157" width="6" height="6"/><rect x="141" y="317" width="6" height="6"/><rect x="397" y="125" width="6" height="6"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    svg { color: #24282c }
+    .tracks { opacity: .095 }
+    .pulse { opacity: 0 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f2f4f6 }
+      .tracks { opacity: .085 }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse {
+        stroke-width: 1.5;
+        stroke-dasharray: 6 104;
+        filter: drop-shadow(0 0 3px currentColor);
+        animation: signal 14s linear infinite;
+      }
+      .second { animation-duration: 19s; animation-delay: -8s }
+      .third { animation-duration: 17s; animation-delay: -13s }
+      .fourth { animation-duration: 21s; animation-delay: -4s }
+    }
+    @keyframes signal {
+      0% { stroke-dashoffset: 6; opacity: 0 }
+      8%, 54% { opacity: .24 }
+      68%, 100% { stroke-dashoffset: -100; opacity: 0 }
+    }
+  </style>
+  <defs>
+    <path id="a" pathLength="100" d="M480 400H338L266 328V204L194 132H80L0 52"/>
+    <path id="b" pathLength="100" d="M266 280L184 362H94L48 408V514L0 562"/>
+    <path id="c" pathLength="100" d="M480 400H612L696 484V602L770 676H888L960 748"/>
+    <path id="d" pathLength="100" d="M612 400L702 310H804L866 248V146L960 52"/>
+    <g id="branch">
+      <path d="M16 84L76 144H188L254 210V324L334 404M16 100L72 156H160L202 198V246M194 132V78L272 0M688 0L630 58V124M94 362L38 306V250M48 438L102 492H188L244 548V644L314 714H424L480 770V800M0 238L38 276M0 562L48 514M0 748L92 656H166L206 616V556M92 656V730M480 400V318L404 242V136L480 60V0M404 190L344 130V68"/>
+      <circle cx="202" cy="246" r="4"/><circle cx="38" cy="246" r="4"/>
+      <circle cx="206" cy="552" r="4"/><circle cx="92" cy="734" r="4"/>
+      <circle cx="344" cy="64" r="4"/><circle cx="266" cy="280" r="3"/>
+    </g>
+  </defs>
+  <g class="tracks">
+    <use href="#a"/><use href="#b"/><use href="#c"/><use href="#d"/>
+    <use href="#branch"/><use href="#branch" transform="rotate(180 480 400)"/>
+  </g>
+  <use class="pulse" href="#a"/>
+  <use class="pulse second" href="#b"/>
+  <use class="pulse third" href="#c"/>
+  <use class="pulse fourth" href="#d"/>
+</svg>
